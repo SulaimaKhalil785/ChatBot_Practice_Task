@@ -61,7 +61,7 @@ project-root/
 ### 1. Clone the repository
 
 ```
-git clone https://github.com/yourusername/gemini-chatbot.git
+git clone https://github.com/SulaimaKhalil785/Gemini_AI_ChatBot.git
 cd repo_folder_name
 ```
 
