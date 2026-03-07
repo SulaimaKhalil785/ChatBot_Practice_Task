@@ -4,17 +4,10 @@ import { io } from "socket.io-client";
 
 const socket_instance = io("http://localhost:3000");
 
-// Text ko ek line par lao - letters ke beech newlines join, baaki space
 function normalizeBubbleText(text) {
   if (text == null) return "";
   if (Array.isArray(text)) return text.join("");
-  let str = String(text);
-  let prev;
-  do {
-    prev = str;
-    str = str.replace(/([a-zA-Z0-9])\r?\n([a-zA-Z0-9])/g, "$1$2");
-  } while (prev !== str);
-  return str.replace(/\r?\n/g, " ").replace(/\s+/g, " ").trim();
+  return String(text);
 }
 
 function App() {
@@ -139,7 +132,7 @@ function App() {
         .bubble {
           max-width: 95%; min-width: min(120ch, 95%);
           padding: 13px 17px; font-size: 14px; line-height: 1.7;
-          white-space: normal; overflow-wrap: break-word; word-break: normal;
+          white-space: pre-wrap; overflow-wrap: break-word; word-break: normal;
         }
         .bubble.user {
           max-width: 95%; min-width: min(120ch, 100%);
