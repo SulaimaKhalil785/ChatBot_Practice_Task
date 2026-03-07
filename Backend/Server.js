@@ -6,7 +6,7 @@ const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
 const server = http.createServer(app);
-const ai = new GoogleGenAI({ apiKey:  process.env.Gemini_Api_Key }); 
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const io = new Server(server, {
   cors: {
@@ -23,7 +23,7 @@ io.on("connection", (socket) => {
 
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-1.5-flash-001",
+        model: "gemini-1.5-flash",
         contents: msg,
       });
 
